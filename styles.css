@@ -929,20 +929,25 @@ button {
   font-size: clamp(44px, 5vw, 76px);
   letter-spacing: -0.015em;
   word-spacing: normal;
-  line-height: 1.05;
+  line-height: 1.15;
   color: var(--color-deep-forest);
   text-transform: none;
   margin-bottom: 22px;
+  overflow: visible;
+  padding-bottom: 0.12em;
 }
 
 .h1-line {
   display: block;
-  overflow: hidden;
+  overflow: visible;
+  padding-bottom: 0.12em;
 }
 
 .h1-text {
   display: block;
   transform: translateY(0%);
+  overflow: visible;
+  padding-bottom: 0.12em;
 }
 
 /* "beginnings" in Sage italic */
@@ -2273,9 +2278,11 @@ button {
 
   .hero-headline {
     font-size: 34px;
-    line-height: 1.05;
+    line-height: 1.15;
     margin-bottom: 10px;
     text-align: center;
+    overflow: visible;
+    padding-bottom: 0.12em;
   }
 
   .hero-paragraph {
@@ -10363,6 +10370,9 @@ body {
   .hero-headline {
     order: 2 !important;
     font-size: clamp(30px, 8.5vw, 40px) !important;
+    line-height: 1.15 !important;
+    overflow: visible !important;
+    padding-bottom: 0.12em !important;
     margin: 8px 0 14px !important;
   }
 
