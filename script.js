@@ -148,6 +148,9 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!rafScrollId) {
       rafScrollId = requestAnimationFrame(() => {
         handleNavbarAndActiveNav();
+        if (typeof updateBackToTop === 'function') {
+          updateBackToTop();
+        }
         rafScrollId = null;
       });
     }
@@ -248,11 +251,20 @@ document.addEventListener('DOMContentLoaded', function() {
     }, 950);
   }
 
-  // Cursor Glow (Desktop Only)
+  // Cursor Glow (Desktop Only, throttled via requestAnimationFrame)
   const cursorGlow = document.getElementById('cursorGlow');
   if (cursorGlow && window.matchMedia('(pointer: fine)').matches) {
+    let mouseRaf = null;
+    let lastX = 0, lastY = 0;
     window.addEventListener('mousemove', (e) => {
-      cursorGlow.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (!mouseRaf) {
+        mouseRaf = requestAnimationFrame(() => {
+          cursorGlow.style.transform = `translate3d(${lastX - 120}px, ${lastY - 120}px, 0)`;
+          mouseRaf = null;
+        });
+      }
     }, { passive: true });
   }
 
@@ -411,17 +423,6 @@ document.addEventListener('DOMContentLoaded', function() {
     // ===================================
     // Legacy mock newsletter form removed; real handler in Section 12
 
-    // ===================================
-    // Parallax Effect for Hero
-    // ===================================
-    const heroImage = document.querySelector('.hero-image');
-
-    window.addEventListener('scroll', function() {
-        if (heroImage && window.innerWidth > 768) {
-            const scrolled = window.pageYOffset;
-            heroImage.style.transform = `translateY(${scrolled * 0.1}px)`;
-        }
-    });
 
     // ===================================
     // Floating Leaves Random Animation
@@ -715,19 +716,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // ===================================
-    // Parallax Elements on Scroll
-    // ===================================
-    const parallaxElements = document.querySelectorAll('.mandala, .corner-ornament');
-
-    window.addEventListener('scroll', function() {
-        const scrollY = window.pageYOffset;
-
-        parallaxElements.forEach(el => {
-            const speed = el.dataset.speed || 0.5;
-            el.style.transform = `translateY(${scrollY * speed}px) rotate(${scrollY * 0.02}deg)`;
-        });
-    });
 
     // ===================================
     // Staggered Card Animations
@@ -905,35 +893,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // ===================================
-    // Cursor Trail Effect (subtle)
-    // ===================================
-    let cursorTrails = [];
-    const maxTrails = 5;
-
-    document.addEventListener('mousemove', function(e) {
-        if (window.innerWidth < 768) return; // Disable on mobile
-
-        const trail = document.createElement('div');
-        trail.className = 'cursor-trail';
-        trail.style.left = e.pageX + 'px';
-        trail.style.top = e.pageY + 'px';
-        document.body.appendChild(trail);
-
-        cursorTrails.push(trail);
-
-        if (cursorTrails.length > maxTrails) {
-            const oldTrail = cursorTrails.shift();
-            oldTrail.remove();
-        }
-
-        setTimeout(() => {
-            trail.style.opacity = '0';
-            trail.style.transform = 'scale(2)';
-        }, 10);
-
-        setTimeout(() => trail.remove(), 500);
-    });
 
 
   // ==========================================================================
@@ -1701,7 +1660,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  window.addEventListener('scroll', updateBackToTop, { passive: true });
   updateBackToTop();
 
   if (btnBackToTop) {
