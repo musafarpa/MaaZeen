@@ -7,13 +7,7 @@
   <title>MaaZeen — Postnatal Care & Ayurvedic Wellness Centre | Kerala</title>
   <meta name="description"
     content="At MaaZeen, we care for you and your baby with the wisdom of Ayurveda. Post-delivery care in Kizhisseri, Chengannur, Kerala.">
-
-  <!-- Google Fonts: Fraunces (400, italic 400), Manrope, Noto Nastaliq Urdu -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Manrope:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap"
-    rel="stylesheet">
+  <link rel="canonical" href="https://maazeen.com/">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
@@ -43,11 +37,12 @@
   <meta name="theme-color" content="#17302A">
 
   <!-- Fonts & Stylesheet -->
-  <link rel="stylesheet" href="public/fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css?v=qa16">
+  <link rel="stylesheet" href="public/fonts/fonts.min.css">
+  <link rel="stylesheet" href="styles.min.css?v=qa17">
 
-  <!-- Preload LCP Hero Image -->
-  <link rel="preload" as="image" href="public/images/hero-mother-baby.webp" type="image/webp" fetchpriority="high">
+  <!-- Preload LCP Hero Image (Responsive Mobile & Desktop WebP) -->
+  <link rel="preload" as="image" href="public/images/hero-mother-baby-mobile.webp" type="image/webp" media="(max-width: 639px)" fetchpriority="high">
+  <link rel="preload" as="image" href="public/images/hero-mother-baby.webp" type="image/webp" media="(min-width: 640px)" fetchpriority="high">
 
   <!-- JSON-LD Structured Data: MedicalBusiness / LocalBusiness -->
   <script type="application/ld+json">
@@ -92,36 +87,14 @@
     "medicalSpecialty": "Ayurvedic Postnatal & Maternal Healthcare"
   }
   </script>
-  <link rel="stylesheet" href="assets/motion.css">
+  <link rel="stylesheet" href="assets/motion.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="assets/motion.min.css"></noscript>
 </head>
 
 <body>
 
   <!-- 3% Film Grain Subtle Overlay -->
   <div class="film-grain-overlay" aria-hidden="true"></div>
-
-  <!-- ==========================================================================
-       NAVBAR (Max-width 1200px, 1 line only, no wrap)
-       ========================================================================== -->
-  <!-- Page Load Fast Intro (<1.2s Lotus Draw) -->
-  <div class="page-intro-overlay" id="pageIntroLoader" aria-hidden="true">
-    <div class="intro-lotus-wrap">
-      <svg class="intro-lotus-svg" viewBox="0 0 42 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path class="intro-path"
-          d="M21 4C21 4 14 13 14 21C14 24.866 17.134 28 21 28C24.866 28 28 24.866 28 21C28 13 21 4 21 4Z"
-          stroke="#CDB27A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-        <path class="intro-path" d="M21 16C17.5 17.5 9 20 6 25C11 26 17 25 21 28" stroke="#CDB27A" stroke-width="1.8"
-          stroke-linecap="round" stroke-linejoin="round" />
-        <path class="intro-path" d="M21 16C24.5 17.5 33 20 36 25C31 26 25 25 21 28" stroke="#CDB27A" stroke-width="1.8"
-          stroke-linecap="round" stroke-linejoin="round" />
-        <path class="intro-path" d="M14 21C10 15 4 17 2 20C4 23 9 24 14 24" stroke="#CDB27A" stroke-width="1.8"
-          stroke-linecap="round" stroke-linejoin="round" />
-        <path class="intro-path" d="M28 21C32 15 38 17 40 20C38 23 33 24 28 24" stroke="#CDB27A" stroke-width="1.8"
-          stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-      <span class="intro-brand-text">MaaZeen</span>
-    </div>
-  </div>
 
   <!-- ==========================================================================
        HEADER & NAVIGATION (Fixed 76px element, Ivory @ 94% on scroll, Ink text)
@@ -251,7 +224,7 @@
 
           <!-- Action Buttons -->
           <div class="hero-buttons-group">
-            <a href="#book" class="btn-deep-forest">
+            <a href="#contact" class="btn-deep-forest">
               <span>Book Free Consultation</span>
               <span class="btn-arrow">→</span>
             </a>
@@ -304,10 +277,11 @@
           <!-- Tall Arch-Shaped Photo Container (radius 999px 999px 32px 32px) -->
           <div class="hero-arch-container" id="heroArchContainer">
             <picture>
+              <source media="(max-width: 639px)" type="image/webp" srcset="public/images/hero-mother-baby-mobile.webp">
               <source type="image/webp" srcset="public/images/hero-mother-baby.webp">
               <img src="public/images/hero-mother-baby.jpg"
                 alt="Serene Indian mother wearing cream linen tenderly kissing her sleeping newborn wrapped in cream muslin in an authentic Kerala home"
-                class="hero-arch-image" loading="eager" width="560" height="740" decoding="async">
+                class="hero-arch-image" loading="eager" fetchpriority="high" width="560" height="740" decoding="async">
             </picture>
           </div>
 
@@ -712,8 +686,7 @@
         <div class="services-layout">
 
           <!-- Left Column (40%): FEATURED Large Card -->
-          <div class="service-card-featured" data-service-id="postnatal" role="button" tabindex="0"
-            aria-label="Post Natal Care Details">
+          <div class="service-card-featured" data-service-id="postnatal" role="button" tabindex="0">
             <div class="featured-img-wrap">
               <img src="public/images/svc-postnatal.jpg" alt="Post Natal Care Abhyanga Therapy at MaaZeen"
                 class="featured-img" loading="lazy">
@@ -755,8 +728,7 @@
           <div class="services-grid-six">
 
             <!-- Card 1: Prenatal Care -->
-            <div class="service-card-small" data-service-id="prenatal" role="button" tabindex="0"
-              aria-label="Prenatal Care Details">
+            <div class="service-card-small" data-service-id="prenatal" role="button" tabindex="0">
               <div class="card-small-top">
                 <div class="card-small-icon" aria-hidden="true">
                   <!-- Lotus Icon (1.4px stroke) -->
@@ -784,8 +756,7 @@
             </div>
 
             <!-- Card 2: Baby Massage -->
-            <div class="service-card-small" data-service-id="baby-massage" role="button" tabindex="0"
-              aria-label="Baby Massage Details">
+            <div class="service-card-small" data-service-id="baby-massage" role="button" tabindex="0">
               <div class="card-small-top">
                 <div class="card-small-icon" aria-hidden="true">
                   <!-- Baby Icon (1.4px stroke) -->
@@ -815,8 +786,7 @@
             </div>
 
             <!-- Card 3: Lactation Support -->
-            <div class="service-card-small" data-service-id="lactation" role="button" tabindex="0"
-              aria-label="Lactation Support Details">
+            <div class="service-card-small" data-service-id="lactation" role="button" tabindex="0">
               <div class="card-small-top">
                 <div class="card-small-icon" aria-hidden="true">
                   <!-- Drop Icon (1.4px stroke) -->
@@ -843,8 +813,7 @@
             </div>
 
             <!-- Card 4: Wellness & Weight Management -->
-            <div class="service-card-small" data-service-id="wellness" role="button" tabindex="0"
-              aria-label="Wellness and Weight Management Details">
+            <div class="service-card-small" data-service-id="wellness" role="button" tabindex="0">
               <div class="card-small-top">
                 <div class="card-small-icon" aria-hidden="true">
                   <!-- Leaf Icon (1.4px stroke) -->
@@ -872,8 +841,7 @@
             </div>
 
             <!-- Card 5: Relaxation & Rejuvenation -->
-            <div class="service-card-small" data-service-id="relax" role="button" tabindex="0"
-              aria-label="Relaxation and Rejuvenation Details">
+            <div class="service-card-small" data-service-id="relax" role="button" tabindex="0">
               <div class="card-small-top">
                 <div class="card-small-icon" aria-hidden="true">
                   <!-- Moon Icon (1.4px stroke) -->
@@ -900,8 +868,7 @@
             </div>
 
             <!-- Card 6: Arthritis & Joint Care -->
-            <div class="service-card-small" data-service-id="joint" role="button" tabindex="0"
-              aria-label="Arthritis and Joint Care Details">
+            <div class="service-card-small" data-service-id="joint" role="button" tabindex="0">
               <div class="card-small-top">
                 <div class="card-small-icon" aria-hidden="true">
                   <!-- Bone/Joint Icon (1.4px stroke) -->
@@ -934,8 +901,7 @@
         </div>
 
         <!-- Wide Full-Width Card Below Grid: Infertility Management -->
-        <div class="service-card-wide" data-service-id="infertility" role="button" tabindex="0"
-          aria-label="Infertility Management Details">
+        <div class="service-card-wide" data-service-id="infertility" role="button" tabindex="0">
           <div class="card-wide-left">
             <div class="card-wide-icon-wrap" aria-hidden="true">
               <!-- Sun Icon (1.4px stroke) -->
@@ -1643,8 +1609,8 @@
               <div class="team-arch-outline" aria-hidden="true"></div>
               <div class="team-arch-mask" id="featuredDocArchMask">
                 <!-- Code comment: replace with real photos of the clinic team -->
-                <img src="team_lead_doctor.jpg" alt="Dr. [Name] - Chief Ayurvedic Physician" class="team-featured-img"
-                  id="featuredDocImg">
+                <img src="team_lead_doctor.webp" alt="Dr. [Name] - [Role]" class="team-featured-img"
+                  id="featuredDocImg" loading="lazy" width="440" height="540">
               </div>
               <!-- Lush Detailed Transparent Organic Leaf Sprig (about 120px with drop shadow) -->
               <div class="team-corner-sprig" aria-hidden="true">
@@ -1680,7 +1646,7 @@
           <div class="team-featured-right" id="featuredDocDetails">
             <div class="doc-header-block">
               <h3 class="doc-name" id="featuredDocName">Dr. [Name] <!-- EDIT: real doctor details --></h3>
-              <p class="doc-role" id="featuredDocRole">Chief Ayurvedic Physician &amp; Postnatal Specialist</p>
+              <p class="doc-role" id="featuredDocRole">[Role] — Chief Ayurvedic Physician &amp; Postnatal Specialist</p>
             </div>
 
             <p class="doc-bio" id="featuredDocBio">
@@ -2064,7 +2030,7 @@
               </div>
 
               <!-- 5-Star Row in Champagne -->
-              <div class="story-stars-row" aria-label="5 out of 5 stars">
+              <div class="story-stars-row" role="img" aria-label="5 out of 5 stars">
                 <svg viewBox="0 0 20 20" fill="currentColor" class="star-icon"><path d="M10 1L12.9 6.9L19.4 7.8L14.7 12.4L15.8 18.9L10 15.8L4.2 18.9L5.3 12.4L0.6 7.8L7.1 6.9L10 1Z"/></svg>
                 <svg viewBox="0 0 20 20" fill="currentColor" class="star-icon"><path d="M10 1L12.9 6.9L19.4 7.8L14.7 12.4L15.8 18.9L10 15.8L4.2 18.9L5.3 12.4L0.6 7.8L7.1 6.9L10 1Z"/></svg>
                 <svg viewBox="0 0 20 20" fill="currentColor" class="star-icon"><path d="M10 1L12.9 6.9L19.4 7.8L14.7 12.4L15.8 18.9L10 15.8L4.2 18.9L5.3 12.4L0.6 7.8L7.1 6.9L10 1Z"/></svg>
@@ -2137,7 +2103,7 @@
 
         <!-- Optional Video Story Card -->
         <div class="story-video-card-wrap">
-          <div class="story-video-card" id="openVideoStoryBtn" role="button" tabindex="0" aria-label="Watch a mother's story (1:20)">
+          <div class="story-video-card" id="openVideoStoryBtn" role="button" tabindex="0">
             <div class="story-video-thumb">
               <img src="gal_mother_baby.jpg" alt="Video reflection thumbnail" class="video-thumb-img" loading="lazy">
               <div class="video-play-btn-circle" aria-hidden="true">
@@ -2148,7 +2114,7 @@
             </div>
             <div class="story-video-text">
               <span class="video-eyebrow">VIDEO REFLECTION</span>
-              <h4 class="video-title">Watch a mother's story (1:20)</h4>
+              <h3 class="video-title">Watch a mother's story (1:20)</h3>
               <p class="video-note">A quiet glimpse into in-home recovery rituals. <!-- EDIT: real video --></p>
             </div>
             <div class="video-play-cue-arrow" aria-hidden="true">→</div>
@@ -2175,7 +2141,7 @@
 
         <!-- Bottom Action Links -->
         <div class="stories-actions-row">
-          <a href="#book" class="story-read-more-link">
+          <a href="#contact" class="story-read-more-link">
             <span>Read more stories</span>
             <span class="arrow-glyph">→</span>
           </a>
@@ -3143,7 +3109,7 @@
       <h2 class="drawer-title" id="drawerTitle">Post Natal Care (Soothika Paricharya)</h2>
 
       <div class="drawer-img-wrap">
-        <img src="public/images/svc-postnatal.jpg" alt="Service photo" id="drawerImage" class="drawer-img">
+        <img src="public/images/svc-postnatal.jpg" alt="Service photo" id="drawerImage" class="drawer-img" loading="lazy">
       </div>
 
       <div class="drawer-meta-row">
@@ -3221,7 +3187,7 @@
 
       <div class="lightbox-content">
         <div class="lightbox-img-wrap">
-          <img src="gal_treatment_room.jpg" alt="" id="lightboxImg" class="lightbox-img">
+          <img src="gal_treatment_room.webp" alt="" id="lightboxImg" class="lightbox-img" loading="lazy">
         </div>
         <div class="lightbox-meta">
           <span class="lightbox-counter" id="lightboxCounter">01 / 10</span>
@@ -3232,14 +3198,14 @@
   </div>
 
   <!-- Sticky Bottom Bar for Mobile (390px) -->
-  <aside class="mobile-sticky-bottom-bar" id="mobileStickyBar" aria-hidden="true">
-    <a href="#book" class="mobile-sticky-btn">
+  <aside class="mobile-sticky-bottom-bar" id="mobileStickyBar">
+    <a href="#contact" class="mobile-sticky-btn">
       <span>Book Free Consultation</span>
       <span>→</span>
     </a>
   </aside>
 
-  <script src="script.js?v=qa14"></script>
+  <script src="script.min.js?v=qa15" defer></script>
 </body>
 
 </html>

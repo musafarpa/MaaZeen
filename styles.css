@@ -92,7 +92,7 @@ footer[id],
   --color-champagne: #CDB27A;
   --color-mist-sage: #DDE6D6;
   --color-sage: #567850;
-  --color-sage-deep: #5A7A55;
+  --color-sage-deep: #385234;
   --color-deep-forest: #17302A;
   --color-deep-forest-hover: #22443B;
   --color-ink: #1E2B24;
@@ -4700,7 +4700,7 @@ button {
   font-family: var(--font-body);
   font-size: 11.5px;
   font-weight: 600;
-  color: var(--color-sage);
+  color: #385234;
   margin-top: auto;
   padding-top: 10px;
   opacity: 1 !important;
@@ -8505,7 +8505,7 @@ section[id],
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--color-sage);
+  color: #9AB595;
   margin-bottom: 22px;
 }
 

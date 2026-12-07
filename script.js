@@ -976,7 +976,6 @@ document.addEventListener('DOMContentLoaded', function() {
       stackCard.className = 'story-stack-card';
       stackCard.setAttribute('role', 'button');
       stackCard.setAttribute('tabindex', '0');
-      stackCard.setAttribute('aria-label', `Read story by ${story.name}, ${story.meta}`);
       stackCard.setAttribute('data-index', idx);
 
       stackCard.innerHTML = `
@@ -1539,7 +1538,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   if (urlParams.get('testSuccess') === 'true') {
     setTimeout(() => {
-      showSuccessState('Ananya Menon', '28-Day Vitality Pathway (Most Chosen)', 'At Home');
+      showSuccessState("[Mother's name]", '28-Day Vitality Pathway (Most Chosen)', 'At Home');
     }, 200);
   }
 
