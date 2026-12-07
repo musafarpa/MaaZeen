@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Temporary / Scratch scripts & tests
+scratch/
+temp_*/
+qa-*.png
+zoom-*.png
+view-*.png
+backups/
+archive/
+maazeen-v4/
+
+# Environment Variables
+.env
+.env.local
+.env.production
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Vercel output
+.vercel

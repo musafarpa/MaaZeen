@@ -1,0 +1,8 @@
+# MaaZeen Ayurvedic Care - robots.txt
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /scratch/
+Disallow: /archive/
+
+Sitemap: https://maazeen.com/sitemap.xml
